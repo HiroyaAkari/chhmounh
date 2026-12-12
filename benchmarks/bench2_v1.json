@@ -1,0 +1,26 @@
+{
+  "host": "/home/z/my-project/download/Chhmounh_V1/target/release/chhmounh-host",
+  "generated": "2026-12-11 12:53:18",
+  "bridge": {
+    "startup_pong_ms_median": 1.111,
+    "startup_pong_ms_p95": 1.137,
+    "ping64_us_median": 1076.9,
+    "ping8k_us_median": 1097.7,
+    "save_1MB_ms": 2.27,
+    "save_10MB_ms": 13.16,
+    "run_echo_ms_median": 5.452,
+    "run_echo_ms_p95": 6.916,
+    "run_seq100k_ms_median": 228.2,
+    "run_cat_secrets_ms_median": 732.5,
+    "max_rss_kb": 85556,
+    "cpu_ms": 1530.0,
+    "size_bytes": 2353608
+  },
+  "hub": {
+    "login_ms_median": 50.09,
+    "route_msgs": 2000,
+    "route_seconds": 0.066,
+    "route_msgs_per_sec": 30375.4,
+    "hub_max_rss_kb": 1772
+  }
+}

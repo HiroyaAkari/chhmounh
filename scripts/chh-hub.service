@@ -1,0 +1,13 @@
+[Unit]
+Description=Chhmounh_V1 hub (loopback WebSocket router)
+Documentation=file:///dev/null
+After=network.target
+
+[Service]
+ExecStart=@BIN@ --token-file @TOKEN@
+Restart=on-failure
+RestartSec=2
+Environment=CHH_HUB_DIR=%h/.chhmounh/hub
+
+[Install]
+WantedBy=default.target

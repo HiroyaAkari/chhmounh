@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chhmounh_V1</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ══════════ top bar: brand + mode switch ══════════ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">CH</div>
+      <div class="titles">
+        <h1>Chhmounh</h1>
+        <span class="sub">bridge console</span>
+      </div>
+    </div>
+    <div class="mode-switch" role="group" aria-label="Approval mode">
+      <button id="ask" class="seg selected" type="button">Ask</button>
+      <button id="auto" class="seg" type="button">Auto</button>
+    </div>
+  </header>
+
+  <!-- ══════════ hero: link status + resource chips ══════════ -->
+  <section class="card hero">
+    <div class="link">
+      <span class="dot" id="link-dot" aria-hidden="true"></span>
+      <div class="link-text">
+        <strong id="link-title">Link offline</strong>
+        <span id="link-sub">connecting to your hub…</span>
+      </div>
+      <button id="reconnect" class="mini" type="button" title="Relink the hub now">Relink</button>
+    </div>
+    <div class="chips">
+      <div class="chip" title="Agents online on this hub (and reachable through the mesh)">
+        <span class="chip-label">AGENTS</span>
+        <span class="chip-value" id="stat-agents">0</span>
+      </div>
+      <div class="chip" title="Frames routed by the hub (in + out)">
+        <span class="chip-label">MSGS</span>
+        <span class="chip-value" id="stat-msgs">0</span>
+      </div>
+      <div class="chip" title="Hubs linked over the LAN mesh">
+        <span class="chip-label">MESH</span>
+        <span class="chip-value" id="stat-mesh">0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ quest: pending command ══════════ -->
+  <section class="card quest" id="pending-card" hidden>
+    <div class="card-head">
+      <span class="card-title">Pending command</span>
+      <span class="badge gold" id="pending-count" hidden></span>
+    </div>
+    <pre id="command" class="cmd"></pre>
+    <p class="muted" id="reason">Ask mode: every run waits for you.</p>
+    <div class="actions">
+      <button id="run" class="primary" type="button">Run</button>
+      <button id="skip" class="ghost" type="button">Skip</button>
+    </div>
+  </section>
+  <section class="card quiet" id="pending-empty">
+    <div class="card-head"><span class="card-title">Pending command</span></div>
+    <p class="muted">Nothing waiting. Runs stay approval-gated.</p>
+  </section>
+
+  <!-- ══════════ running ══════════ -->
+  <section class="card">
+    <div class="card-head"><span class="card-title">Running</span><span class="dot run" id="run-dot" aria-hidden="true"></span></div>
+    <pre id="running" class="cmd dim">Idle.</pre>
+  </section>
+
+  <!-- ══════════ network: hub + mesh peers ══════════ -->
+  <section class="card">
+    <div class="card-head"><span class="card-title">Network</span><span class="badge" id="hub-badge">offline</span></div>
+    <div id="peer-list" class="peers">
+      <div class="peer-row muted" id="peer-empty">Scanning the LAN for other hubs…</div>
+    </div>
+    <details class="advanced">
+      <summary>Advanced</summary>
+      <p class="muted small">Zero-config by default — the host supplies the token. Override only if you must:</p>
+      <label class="field"><span>Agent name</span><input id="hub-name" placeholder="agent1" maxlength="32"></label>
+      <label class="field"><span>Port</span><input id="hub-port" type="number" min="1" max="65535" value="8788"></label>
+      <label class="field"><span>Token</span><input id="hub-token" type="password" placeholder="leave empty for auto"></label>
+      <div class="actions tight">
+        <button id="hub-save" class="ghost" type="button">Save override</button>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══════════ files ══════════ -->
+  <section class="card" id="files" hidden>
+    <div class="card-head"><span class="card-title">File offers</span></div>
+    <div id="offer-list" class="peers"></div>
+  </section>
+
+  <!-- ══════════ session key ══════════ -->
+  <section class="card">
+    <div class="card-head">
+      <span class="card-title">Session key</span>
+      <span class="key-actions">
+        <button id="show" class="mini" type="button">Show</button>
+        <button id="copy" class="mini" type="button">Copy</button>
+      </span>
+    </div>
+    <code id="key" class="key">••••••••••••••••••••••••</code>
+    <p class="muted small">Generated per browser session. It is not a password.</p>
+  </section>
+
+  <!-- ══════════ updater ══════════ -->
+  <section class="card updater" id="updater">
+    <div class="card-head">
+      <span class="card-title">Updates</span>
+      <span class="badge" id="upd-version">v?</span>
+    </div>
+    <div class="upd-body" id="upd-body">
+      <div class="upd-row" id="upd-status-row">
+        <p class="muted" id="upd-help">One-tap GitHub releases: check, download, swap — with .old rollback copies.</p>
+      </div>
+      <div class="upd-progress" id="upd-progress" hidden><div class="bar"><i></i></div></div>
+      <div class="actions tight">
+        <button id="upd-check" class="primary slim" type="button">Check for updates</button>
+        <button id="upd-apply" class="primary slim gold" type="button" hidden>Update now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ dock ══════════ -->
+  <footer class="dock">
+    <button id="stop" class="danger" type="button" title="Interrupt the current run">■ Stop</button>
+    <span id="status" class="status" role="status"></span>
+  </footer>
+
+</div>
+<script src="../background/browser.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

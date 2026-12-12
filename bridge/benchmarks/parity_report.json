@@ -1,0 +1,535 @@
+{
+  "python": {
+    "echo_hi": [
+      {
+        "type": "result",
+        "id": "p1",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/workspace",
+        "output": "hi",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "false_fails": [
+      {
+        "type": "result",
+        "id": "p2",
+        "status": "failed",
+        "exit": 1,
+        "cwd": "/workspace",
+        "output": "",
+        "truncated": false,
+        "pipestatus": "1"
+      }
+    ],
+    "stop_at_failure": [
+      {
+        "type": "result",
+        "id": "p3",
+        "status": "failed",
+        "exit": 1,
+        "cwd": "/workspace",
+        "output": "",
+        "truncated": false,
+        "pipestatus": "1"
+      }
+    ],
+    "timeout": [
+      {
+        "type": "result",
+        "id": "p4",
+        "status": "timeout",
+        "exit": null,
+        "cwd": null,
+        "output": "",
+        "truncated": false,
+        "pipestatus": "n/a"
+      }
+    ],
+    "password_prompt": [
+      {
+        "type": "needs-user",
+        "id": "p5",
+        "kind": "password",
+        "message": "Password: BB$"
+      },
+      {
+        "type": "result",
+        "id": "p5",
+        "status": "needs-user",
+        "exit": null,
+        "cwd": null,
+        "output": "Password: [REDACTED]",
+        "truncated": false,
+        "pipestatus": "n/a"
+      }
+    ],
+    "redact_secrets": [
+      {
+        "type": "result",
+        "id": "p6",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/workspace",
+        "output": "password=[REDACTED]\n[REDACTED PRIVATE KEY]",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "confirm_prompt": [
+      {
+        "type": "needs-user",
+        "id": "p7",
+        "kind": "confirm",
+        "message": "Continue? [y/N] BB$"
+      },
+      {
+        "type": "result",
+        "id": "p7",
+        "status": "needs-user",
+        "exit": null,
+        "cwd": null,
+        "output": "Continue? [y/N] BB$",
+        "truncated": false,
+        "pipestatus": "n/a"
+      }
+    ],
+    "unknown_silent": [
+      {
+        "type": "result",
+        "id": "p8",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/workspace",
+        "output": "",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "multiline_list": [
+      {
+        "type": "result",
+        "id": "p9",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/workspace",
+        "output": "one\ntwo",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "bad_mode": [
+      {
+        "type": "result",
+        "id": "p10",
+        "status": "error",
+        "exit": null,
+        "cwd": null,
+        "output": "nothing to run",
+        "truncated": false
+      }
+    ],
+    "empty_body": [
+      {
+        "type": "result",
+        "id": "p11",
+        "status": "error",
+        "exit": null,
+        "cwd": null,
+        "output": "nothing to run",
+        "truncated": false
+      }
+    ],
+    "cwd_persist": [
+      {
+        "type": "result",
+        "id": "p12a",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/tmp",
+        "output": "",
+        "truncated": false,
+        "pipestatus": "0"
+      },
+      {
+        "type": "result",
+        "id": "p12b",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/tmp",
+        "output": "/tmp",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "pipestatus": [
+      {
+        "type": "result",
+        "id": "p13",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/tmp",
+        "output": "hi",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "save_matrix": [
+      {
+        "type": "saved",
+        "id": "ps1",
+        "status": "saved",
+        "path": "zai/a.py",
+        "bytes": 9,
+        "sha256": "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213",
+        "backup": null
+      },
+      {
+        "type": "saved",
+        "id": "ps2",
+        "status": "saved",
+        "path": "mistral/sub/dir/b.txt",
+        "bytes": 6,
+        "sha256": "7b49b9e063bd91a4f9252b413261f5557b9c570aa61516989499f64a62dbcdd6",
+        "backup": null
+      },
+      {
+        "type": "saved",
+        "id": "ps3",
+        "status": "unchanged",
+        "path": "zai/a.py",
+        "bytes": 9,
+        "sha256": "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213",
+        "backup": null
+      },
+      {
+        "type": "saved",
+        "id": "ps4",
+        "status": "saved",
+        "path": "zai/a.py",
+        "bytes": 9,
+        "sha256": "0111afd387e1ad576083c5039aa542faa2ed4a53d3e128bd03de990f9ea4255f",
+        "backup": "a.py.bak-STAMP"
+      },
+      {
+        "type": "save-error",
+        "id": "ps5",
+        "error": "bad path part: '..'"
+      },
+      {
+        "type": "save-error",
+        "id": "ps6",
+        "error": "site not allowed"
+      },
+      {
+        "type": "save-error",
+        "id": "ps7",
+        "error": "bad path chars"
+      },
+      {
+        "type": "save-error",
+        "id": "ps8",
+        "error": "sha mismatch in transport"
+      },
+      {
+        "type": "save-error",
+        "id": "ps9",
+        "error": "bad path chars"
+      },
+      {
+        "type": "save-error",
+        "id": "ps10",
+        "error": "bad path part: ''"
+      },
+      {
+        "type": "save-error",
+        "id": "ps11",
+        "error": "bad path chars"
+      }
+    ],
+    "unsupported": [
+      {
+        "type": "error",
+        "id": "px",
+        "error": "unsupported message type"
+      }
+    ]
+  },
+  "rust": {
+    "echo_hi": [
+      {
+        "type": "result",
+        "id": "p1",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/workspace",
+        "output": "hi",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "false_fails": [
+      {
+        "type": "result",
+        "id": "p2",
+        "status": "failed",
+        "exit": 1,
+        "cwd": "/workspace",
+        "output": "",
+        "truncated": false,
+        "pipestatus": "1"
+      }
+    ],
+    "stop_at_failure": [
+      {
+        "type": "result",
+        "id": "p3",
+        "status": "failed",
+        "exit": 1,
+        "cwd": "/workspace",
+        "output": "",
+        "truncated": false,
+        "pipestatus": "1"
+      }
+    ],
+    "timeout": [
+      {
+        "type": "result",
+        "id": "p4",
+        "status": "timeout",
+        "exit": null,
+        "cwd": null,
+        "output": "",
+        "truncated": false,
+        "pipestatus": "n/a"
+      }
+    ],
+    "password_prompt": [
+      {
+        "type": "needs-user",
+        "id": "p5",
+        "kind": "password",
+        "message": "Password: BB$"
+      },
+      {
+        "type": "result",
+        "id": "p5",
+        "status": "needs-user",
+        "exit": null,
+        "cwd": null,
+        "output": "Password: [REDACTED]",
+        "truncated": false,
+        "pipestatus": "n/a"
+      }
+    ],
+    "redact_secrets": [
+      {
+        "type": "result",
+        "id": "p6",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/workspace",
+        "output": "password=[REDACTED]\n[REDACTED PRIVATE KEY]",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "confirm_prompt": [
+      {
+        "type": "needs-user",
+        "id": "p7",
+        "kind": "confirm",
+        "message": "Continue? [y/N] BB$"
+      },
+      {
+        "type": "result",
+        "id": "p7",
+        "status": "needs-user",
+        "exit": null,
+        "cwd": null,
+        "output": "Continue? [y/N] BB$",
+        "truncated": false,
+        "pipestatus": "n/a"
+      }
+    ],
+    "unknown_silent": [
+      {
+        "type": "result",
+        "id": "p8",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/workspace",
+        "output": "",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "multiline_list": [
+      {
+        "type": "result",
+        "id": "p9",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/workspace",
+        "output": "one\ntwo",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "bad_mode": [
+      {
+        "type": "result",
+        "id": "p10",
+        "status": "error",
+        "exit": null,
+        "cwd": null,
+        "output": "nothing to run",
+        "truncated": false
+      }
+    ],
+    "empty_body": [
+      {
+        "type": "result",
+        "id": "p11",
+        "status": "error",
+        "exit": null,
+        "cwd": null,
+        "output": "nothing to run",
+        "truncated": false
+      }
+    ],
+    "cwd_persist": [
+      {
+        "type": "result",
+        "id": "p12a",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/tmp",
+        "output": "",
+        "truncated": false,
+        "pipestatus": "0"
+      },
+      {
+        "type": "result",
+        "id": "p12b",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/tmp",
+        "output": "/tmp",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "pipestatus": [
+      {
+        "type": "result",
+        "id": "p13",
+        "status": "done",
+        "exit": 0,
+        "cwd": "/tmp",
+        "output": "hi",
+        "truncated": false,
+        "pipestatus": "0"
+      }
+    ],
+    "save_matrix": [
+      {
+        "type": "saved",
+        "id": "ps1",
+        "status": "saved",
+        "path": "zai/a.py",
+        "bytes": 9,
+        "sha256": "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213",
+        "backup": null
+      },
+      {
+        "type": "saved",
+        "id": "ps2",
+        "status": "saved",
+        "path": "mistral/sub/dir/b.txt",
+        "bytes": 6,
+        "sha256": "7b49b9e063bd91a4f9252b413261f5557b9c570aa61516989499f64a62dbcdd6",
+        "backup": null
+      },
+      {
+        "type": "saved",
+        "id": "ps3",
+        "status": "unchanged",
+        "path": "zai/a.py",
+        "bytes": 9,
+        "sha256": "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213",
+        "backup": null
+      },
+      {
+        "type": "saved",
+        "id": "ps4",
+        "status": "saved",
+        "path": "zai/a.py",
+        "bytes": 9,
+        "sha256": "0111afd387e1ad576083c5039aa542faa2ed4a53d3e128bd03de990f9ea4255f",
+        "backup": "a.py.bak-STAMP"
+      },
+      {
+        "type": "save-error",
+        "id": "ps5",
+        "error": "bad path part: '..'"
+      },
+      {
+        "type": "save-error",
+        "id": "ps6",
+        "error": "site not allowed"
+      },
+      {
+        "type": "save-error",
+        "id": "ps7",
+        "error": "bad path chars"
+      },
+      {
+        "type": "save-error",
+        "id": "ps8",
+        "error": "sha mismatch in transport"
+      },
+      {
+        "type": "save-error",
+        "id": "ps9",
+        "error": "bad path chars"
+      },
+      {
+        "type": "save-error",
+        "id": "ps10",
+        "error": "bad path part: ''"
+      },
+      {
+        "type": "save-error",
+        "id": "ps11",
+        "error": "bad path chars"
+      }
+    ],
+    "unsupported": [
+      {
+        "type": "error",
+        "id": "px",
+        "error": "unsupported message type"
+      }
+    ]
+  },
+  "verdict": {
+    "bad_mode": "MATCH",
+    "confirm_prompt": "MATCH",
+    "cwd_persist": "MATCH",
+    "echo_hi": "MATCH",
+    "empty_body": "MATCH",
+    "false_fails": "MATCH",
+    "multiline_list": "MATCH",
+    "password_prompt": "MATCH",
+    "pipestatus": "MATCH",
+    "redact_secrets": "MATCH",
+    "save_matrix": "MATCH",
+    "stop_at_failure": "MATCH",
+    "timeout": "MATCH",
+    "unknown_silent": "MATCH",
+    "unsupported": "MATCH"
+  }
+}

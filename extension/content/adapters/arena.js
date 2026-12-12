@@ -1,0 +1,1 @@
+(function(root){'use strict';var BB=root.BB=root.BB||{};BB.adapters=BB.adapters||{};BB.adapters.arena=function(){return BB.adapters.factory('arena',BB.selectors.arena);};})(typeof globalThis!=='undefined'?globalThis:this);

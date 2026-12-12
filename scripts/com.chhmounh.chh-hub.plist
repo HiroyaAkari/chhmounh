@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.chhmounh.chh-hub</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@BIN@</string>
+    <string>--token-file</string>
+    <string>@TOKEN@</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>CHH_HUB_DIR</key>
+    <string>/Users/USER/.chhmounh/hub</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/tmp/chhmounh-hub.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/chhmounh-hub.log</string>
+</dict>
+</plist>

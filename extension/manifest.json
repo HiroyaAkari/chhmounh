@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Chhmounh_V1",
+  "version": "1.1.0",
+  "description": "Chhmounh_V1 bridge: talk to ChatGPT/Claude/Gemini/LMArena pages from your terminal (chh chat), with approval-gated runs, hub relay, chat capture, memory and a self-updater button.",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkUlljZagBG6pmgUQMJ7w30577rcxRt7MKxSkWgUVXPaALnx9DxkHwSUphj1bjP/l3MFhhUZpVb5MznkclWNGwURdmEguY2fchNMPrSUInw3AVVmD7Y2n6U4OevSwUD5VFfS/t05TLtxUD73YDnSkpKBiYr38WYVXXsyLSECKC7YXa1QBl1RQ07d2k7txGwjaCScqN20uudlDdlEdHOp+S9zfxiMwirkzd3cjDPs8LLHUdwBx4L/MvxezUi5ZWZ8raJzUZiLyu/AUnZw99A017S6bKPgCTi+03/65+CXTL7GIIDwVlIZfNGb/RUuh02jBqsBYvh2AcGRCf/ObHXvG9wIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*",
+    "https://lmarena.ai/*"
+  ],
+  "background": {
+    "service_worker": "background/worker.js"
+  },
+  "icons": {"16":"icons/fox16.png","32":"icons/fox32.png","48":"icons/fox48.png","128":"icons/fox128.png"},
+  "action": {
+    "default_icon": {"16":"icons/fox16.png","32":"icons/fox32.png","48":"icons/fox48.png","128":"icons/fox128.png"},
+    "default_title": "Chhmounh_V1",
+    "default_popup": "ui/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*",
+        "https://lmarena.ai/*"
+      ],
+      "js": [
+        "compat.js",
+        "content/parser.js",
+        "content/format.js",
+        "content/selectors.js",
+        "content/adapters/util.js",
+        "content/adapters/claude.js",
+        "content/adapters/chatgpt.js",
+        "content/adapters/gemini.js",
+        "content/adapters/arena.js",
+        "content/content.js",
+        "content/filecmd.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "content/memcap.js",
+        "content/limitwatch.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

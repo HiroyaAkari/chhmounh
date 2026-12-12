@@ -1,0 +1,28 @@
+[package]
+name = "chhmounh-host"
+edition = "2021"
+version = "1.1.0"
+description = "Chhmounh_V1 Native Messaging host — cross-platform (tmux / psmux / plain backends), approval-gated @@RUN, @@FILE saves, snap frames, GitHub updater frames"
+license = "MIT"
+
+[[bin]]
+name = "chhmounh-host"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+regex = "1"
+sha2 = "0.10"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dev-dependencies]
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

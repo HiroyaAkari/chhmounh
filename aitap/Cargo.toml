@@ -1,0 +1,17 @@
+[package]
+name = "chhaitap"
+version = "1.1.0"
+edition = "2021"
+description = "AI taps for Chhmounh_V1: OpenAI-compatible chat providers (qwen, deepseek, mistral, kimi, glm, zai, grok, openai, groq, openrouter, ollama, custom) with vision, SSE streaming and pure-Rust image conversion"
+license = "MIT"
+
+[lib]
+name = "chhaitap"
+path = "src/lib.rs"
+
+[dependencies]
+ureq = { version = "2", default-features = true }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+base64 = "0.22"
+

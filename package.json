@@ -1,0 +1,14 @@
+{
+  "name": "chhmounh-v1",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Chhmounh_V1 \u2014 terminal chat with browser AI pages (opencode-style), cross-platform, with memory/traffic/fs/updater",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:all": "node --test tests/*.test.js",
+    "check": "find extension -name '*.js' -print0 | xargs -0 -n1 node --check"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

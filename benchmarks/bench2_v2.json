@@ -1,0 +1,26 @@
+{
+  "host": "/home/z/my-project/work/browserbridge-v2/target/release/browserbridge-host",
+  "generated": "2026-12-04 15:21:11",
+  "bridge": {
+    "startup_pong_ms_median": 1.128,
+    "startup_pong_ms_p95": 1.23,
+    "ping64_us_median": 1085.7,
+    "ping8k_us_median": 1098.2,
+    "save_1MB_ms": 2.24,
+    "save_10MB_ms": 12.6,
+    "run_echo_ms_median": 5.448,
+    "run_echo_ms_p95": 7.561,
+    "run_seq100k_ms_median": 219.6,
+    "run_cat_secrets_ms_median": 703.7,
+    "max_rss_kb": 68440,
+    "cpu_ms": 1440.0,
+    "size_bytes": 2307208
+  },
+  "hub": {
+    "login_ms_median": 50.09,
+    "route_msgs": 2000,
+    "route_seconds": 0.068,
+    "route_msgs_per_sec": 29624.9,
+    "hub_max_rss_kb": 2060
+  }
+}

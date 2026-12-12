@@ -1,0 +1,9 @@
+{
+  "name": "com.chhmounh.bridge",
+  "description": "Chhmounh_V1 native messaging host (Rust)",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://dediondjoepcjcgoialbllbdlomfkedp/"
+  ],
+  "path": "/home/USER/.local/bin/chhmounh-host"
+}

@@ -1,0 +1,26 @@
+{
+  "host": "/home/z/my-project/work/baseline-bin/browserbridge-host",
+  "generated": "2026-12-04 15:01:43",
+  "bridge": {
+    "startup_pong_ms_median": 1.11,
+    "startup_pong_ms_p95": 1.136,
+    "ping64_us_median": 1079.4,
+    "ping8k_us_median": 1095.6,
+    "save_1MB_ms": 2.3,
+    "save_10MB_ms": 12.19,
+    "run_echo_ms_median": 5.476,
+    "run_echo_ms_p95": 9.892,
+    "run_seq100k_ms_median": 222.2,
+    "run_cat_secrets_ms_median": 662.1,
+    "max_rss_kb": 69384,
+    "cpu_ms": 1380.0,
+    "size_bytes": 2284888
+  },
+  "hub": {
+    "login_ms_median": 50.09,
+    "route_msgs": 2000,
+    "route_seconds": 0.062,
+    "route_msgs_per_sec": 32255.2,
+    "hub_max_rss_kb": 2252
+  }
+}

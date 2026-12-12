@@ -1,0 +1,26 @@
+[package]
+name = "chhtools"
+version = "1.1.0"
+edition = "2021"
+description = "chh multi-call tool: the Chhmounh_V1 CLI — browser chat TUI, JSONL memory, fs navigation, traffic stats, GitHub updater, plus the v1.6 toolset (bbpage, bblock, bbjob, board, memd2, scope_gate, status, watch, doctor, boot, ask, ...)"
+license = "MIT"
+
+[[bin]]
+name = "chh"
+path = "src/main.rs"
+
+[dependencies]
+chhhub = { package = "chh-hub", path = "../hub" }
+chhaitap = { path = "../aitap" }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+regex = "1"
+sha2 = "0.10"
+sha1 = { package = "sha1_smol", version = "1" }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+base64 = "0.22"
+libc = "0.2"
+tempfile = "3"
+
+ureq = { version = "2", default-features = true }
+
+[dev-dependencies]

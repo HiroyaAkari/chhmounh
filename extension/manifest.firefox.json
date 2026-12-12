@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Chhmounh_V1",
+  "version": "1.1.0",
+  "description": "Chhmounh_V1 bridge: talk to ChatGPT/Claude/Gemini/LMArena pages from your terminal (chh chat), with approval-gated runs, hub relay, chat capture, memory and a self-updater button.",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*",
+    "https://lmarena.ai/*"
+  ],
+  "background": {
+    "scripts": [
+      "compat.js",
+      "background/browser.js",
+      "background/router.js",
+      "background/hub-bg.js",
+      "background/relay-bg.js",
+      "guard/guard.js",
+      "background/worker.js"
+    ]
+  },
+  "action": {
+    "default_title": "Chhmounh_V1",
+    "default_popup": "ui/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*",
+        "https://lmarena.ai/*"
+      ],
+      "js": [
+        "compat.js",
+        "content/parser.js",
+        "content/format.js",
+        "content/selectors.js",
+        "content/adapters/util.js",
+        "content/adapters/claude.js",
+        "content/adapters/chatgpt.js",
+        "content/adapters/gemini.js",
+        "content/adapters/arena.js",
+        "content/content.js",
+        "content/filecmd.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "content/memcap.js",
+        "content/limitwatch.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chhmounh@chhmounh.local",
+      "strict_min_version": "128.0"
+    }
+  }
+}

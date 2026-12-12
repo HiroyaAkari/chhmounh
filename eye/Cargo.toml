@@ -1,0 +1,12 @@
+[package]
+name = "eye"
+version = "0.1.0"
+edition = "2021"
+description = "screen-eye: xdg-desktop-portal screenshot + OCR CLI (ported verbatim from the user's eye crate, edition adjusted)"
+license = "MIT"
+
+[[bin]]
+name = "eye"
+path = "src/main.rs"
+
+[dependencies]

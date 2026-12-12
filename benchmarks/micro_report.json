@@ -1,0 +1,21 @@
+{
+  "generated": "2026-12-04 15:24:18",
+  "hub_idle_cpu_ms": {
+    "baseline": 0.0,
+    "v2": 0.0
+  },
+  "run_cat_secrets": {
+    "baseline": {
+      "median_ms": 514.2,
+      "p95_ms": 1152.0,
+      "cpu_ms": 2130.0,
+      "max_rss_kb": 109968
+    },
+    "v2": {
+      "median_ms": 531.0,
+      "p95_ms": 1304.3,
+      "cpu_ms": 2180.0,
+      "max_rss_kb": 125368
+    }
+  }
+}

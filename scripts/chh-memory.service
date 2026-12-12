@@ -1,0 +1,8 @@
+[Unit]
+Description=Chhmounh_V1 nightly memory compaction (JSONL -> summary)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/chh memory tick
+Environment=CHH_MEMORY_DIR=%h/.chhmounh/memory
+Environment=CHH_HUB_DIR=%h/.chhmounh/hub

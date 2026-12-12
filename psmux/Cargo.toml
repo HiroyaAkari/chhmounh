@@ -1,0 +1,17 @@
+[package]
+name = "psmux"
+version = "1.1.0"
+edition = "2021"
+description = "PSMux — portable tmux-style session multiplexer for Chhmounh_V1. Loopback daemon + piped session processes; same CLI surface as the tmux subset the bridge drives. Pure std: one code path on Linux/macOS/Windows."
+license = "MIT"
+
+[[bin]]
+name = "psmux"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+
+[dev-dependencies]
+tempfile = "3"
